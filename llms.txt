@@ -1,0 +1,29 @@
+# Amanda Vilela
+
+> Frontend consultant with 14+ years of experience specializing in web performance (Core Web Vitals: LCP, INP, CLS), web accessibility (WCAG), frontend architecture, and technical leadership, including responsible AI adoption in engineering teams. Based in Brazil, working with startups and product teams worldwide.
+
+Contact: hello@amandavilela.me
+
+## Pages
+
+- [Home](https://amandavilela.me/): Overview of focus areas and how I work
+- [Consulting services](https://amandavilela.me/services/): Performance, accessibility and frontend architecture audits, project-based work, retainers, workshops, and 1:1 or group sessions
+- [Blog](https://amandavilela.me/blog/): Technical writing on frontend performance, accessibility, Core Web Vitals, and scalable frontend
+
+## Blog posts
+
+- [Building a Healthy AI Ecosystem on an Engineering Team](https://amandavilela.me/blog/ai-adoption-maturity-model/): How to build a healthy AI ecosystem on an engineering team: a four-rung maturity model covering governance, guardrails, code review, and developer growth.
+- [Less JS, more platform: A hands-on test of Declarative Partial Updates](https://amandavilela.me/blog/declarative-partial-updates-hands-on-test/): A hands-on test of Chrome's Declarative Partial Updates: out-of-order HTML streaming, setHTML/streamHTML, and where it breaks.
+- [Chrome DevTools MCP: debugging Core Web Vitals and performance](https://amandavilela.me/blog/chrome-devtools-mcp-core-web-vitals/): A walkthrough of using Chrome DevTools MCP and Modern Web Guidance with Claude to audit and fix Core Web Vitals and performance issues.
+- [How Core Web Vitals can impact your business revenue](https://amandavilela.me/blog/how-core-web-vitals-can-impact-business-revenue/): Discover how optimizing Core Web Vitals can boost your conversions. Learn why milliseconds mean millions and how to claim your lost revenue today.
+- [From Sass and BEM to modern CSS: A migration journey in 4 acts](https://amandavilela.me/blog/sass-bem-to-modern-css-migration/): A deep dive into refactoring this blog. Learn how native CSS features can replace legacy pre-processors and naming conventions to create a faster, leaner codebase.
+- [Using Chrome DevTools MCP to debug web accessibility](https://amandavilela.me/blog/using-chrome-devtools-mcp-to-debug-web-accessibility/): Learn how to set up the Chrome DevTools MCP Server with the Gemini CLI + Agent skills. Follow my walkthrough on using AI agent skills to debug web accessibility issues and automatically fix local code files.
+- [Why your UI feels slow: A Practical guide to INP](https://amandavilela.me/blog/your-page-is-fast-but-is-it-responsive-meet-inp/): Page load time is not enough, learn about Interaction to Next Paint metric and how to improve it.
+- [Hello World](https://amandavilela.me/blog/hello-world/): Who am I and what to expect from this blog
+
+## Optional
+
+- [Atom feed](https://amandavilela.me/feed.xml): Full text of all blog posts
+- [GitHub](https://github.com/amandavilela)
+- [LinkedIn](https://br.linkedin.com/in/amanda-vilela)
+- [Speaker Deck](https://speakerdeck.com/amandavilela): Conference talks
