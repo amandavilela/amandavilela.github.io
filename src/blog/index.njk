@@ -13,7 +13,7 @@ page_css: blog
       "@type": "Blog",
       "@id": "https://amandavilela.me/blog/",
       "name": "Amanda Vilela's Blog",
-      "description": "{{ description | replace('"', '\\"') }}",
+      "description": {{ description | dump | safe }},
       "url": "https://amandavilela.me/blog/",
       "publisher": {
         "@type": "Person",

@@ -7,10 +7,11 @@ page_css: post
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "{{ title }}",
+  "headline": {{ title | dump | safe }},
   "datePublished": "{{ date | htmlDateString }}",
   "author": {
     "@type": "Person",
+    "@id": "https://amandavilela.me/#person",
     "name": "Amanda Vilela",
     "url": "https://amandavilela.me/",
     "sameAs": [
@@ -23,6 +24,7 @@ page_css: post
   },
   "publisher": {
     "@type": "Person",
+    "@id": "https://amandavilela.me/#person",
     "name": "Amanda Vilela",
     "url": "https://amandavilela.me/",
     "logo": {
@@ -35,9 +37,9 @@ page_css: post
     "@type": "WebPage",
     "@id": "https://amandavilela.me{{ page.url }}"
   }
-  {% if description %},"description": "{{ description | replace('"', '\\"') }}"{% endif %}
+  {% if description %},"description": {{ description | dump | safe }}{% endif %}
   {% if open_graph %},"image": "https://amandavilela.me/{{ open_graph.image }}"{% endif %}
-  {% if tags and tags.length %},"keywords": [{% for tag in tags %}"{{ tag | replace('"', '\\"') }}"{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}
+  {% if tags and tags.length %},"keywords": {{ tags | dump | safe }}{% endif %}
 }
 </script>
 

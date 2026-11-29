@@ -14,7 +14,7 @@ critical_css: services_critical
         "@type": "ProfessionalService",
         "@id": "https://amandavilela.me/services/#business",
         "name": "Amanda Vilela - Frontend Consulting",
-        "description": "{{ description | replace('"', '\\"') }}",
+        "description": {{ description | dump | safe }},
         "url": "https://amandavilela.me/services/",
         "image": "https://amandavilela.me/imgs/layout/profile.webp",
         "areaServed": {

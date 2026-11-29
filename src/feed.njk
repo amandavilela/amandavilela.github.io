@@ -1,0 +1,36 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://amandavilela.me/">
+    <title>Amanda Vilela | Web Performance &amp; Accessibility Insights</title>
+    <subtitle>Technical writing on frontend performance, accessibility, Core Web Vitals, and scalable frontend.</subtitle>
+    <link href="https://amandavilela.me/feed.xml" rel="self" type="application/atom+xml" />
+    <link href="https://amandavilela.me/blog/" rel="alternate" type="text/html" />
+    <id>https://amandavilela.me/blog/</id>
+    {%- if collections.posts.length %}
+    <updated>{{ collections.posts[0].date.toISOString() }}</updated>
+    {%- endif %}
+    <author>
+        <name>Amanda Vilela</name>
+        <uri>https://amandavilela.me/</uri>
+    </author>
+    {%- for post in collections.posts %}
+    {%- set absoluteUrl = "https://amandavilela.me" + post.url %}
+    <entry>
+        <title>{{ post.data.title | breadcrumbTitle | escape }}</title>
+        <link href="{{ absoluteUrl }}" rel="alternate" type="text/html" />
+        <id>{{ absoluteUrl }}</id>
+        <published>{{ post.date.toISOString() }}</published>
+        <updated>{{ post.date.toISOString() }}</updated>
+        {%- if post.data.description %}
+        <summary>{{ post.data.description | escape }}</summary>
+        {%- endif %}
+        {%- for tag in post.data.tags %}
+        <category term="{{ tag | escape }}" />
+        {%- endfor %}
+        <content type="html" xml:base="{{ absoluteUrl }}">{{ post.content | escape }}</content>
+    </entry>
+    {%- endfor %}
+</feed>
