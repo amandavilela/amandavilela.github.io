@@ -8,7 +8,9 @@
     "dev": "bun scripts/dev.cjs",
     "build": "bun scripts/build.cjs",
     "deploy": "bun scripts/deploy.cjs",
-    "build-branch": "bun scripts/build-branch.cjs"
+    "build-branch": "bun scripts/build-branch.cjs",
+    "lhci": "bun run build && lhci autorun --config=lighthouserc.cjs",
+    "lhci:production": "lhci autorun --config=lighthouserc.production.cjs"
   },
   "repository": {
     "type": "git",
@@ -28,6 +30,7 @@
   "homepage": "https://github.com/amandavilela/amandavilela.github.io#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",
+    "@lhci/cli": "^0.16.1",
     "gh-pages": "^6.3.0",
     "html-minifier-terser": "^7.2.0",
     "lightningcss-cli": "^1.32.0",

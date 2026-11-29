@@ -4,3 +4,6 @@ dist/
 
 # Eleventy cache
 .cache/
+
+# Lighthouse CI results
+.lighthouseci/
