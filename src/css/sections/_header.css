@@ -31,6 +31,7 @@
         color: var(--color-green);
         font-family: Merriweather, serif;
         font-size: 1.25rem;
+        font-size-adjust: none;
         font-style: italic;
         font-weight: 900;
         /* Short peach bar under the name; grows to a full underline on hover */

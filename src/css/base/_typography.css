@@ -37,12 +37,20 @@ body {
         Courier New,
         monospace;
     font-size: 1.0625rem;
+    /* Scale fallback fonts to Inconsolata's 0.5em character width (Courier New
+       is 0.6em), so text wraps the same before and after the web font loads and
+       the swap doesn't shift the layout. Inconsolata itself is unaffected.
+       Explicit value, not from-font: that reads the first *loaded* font, which
+       during the swap is the fallback. Elements that switch to another font
+       family reset this to none. */
+    font-size-adjust: ch-width 0.5;
     line-height: 1.6;
 }
 
 :is(h1, h2, h3, h4, h5, h6) {
     color: var(--color-green);
     font-family: "Merriweather", serif;
+    font-size-adjust: none;
     font-style: italic;
     font-weight: 900;
     line-height: 1.2;

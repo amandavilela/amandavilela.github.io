@@ -23,6 +23,7 @@ const cssEntries = [
   "404",
   "home_critical",
   "services_critical",
+  "post_critical",
   "header",
 ];
 

@@ -113,6 +113,11 @@
         padding-inline: 1.25rem;
     }
 
+    /* Uses the browser's monospace font, not Inconsolata: don't inherit body's font-size-adjust */
+    :is(code, pre) {
+        font-size-adjust: none;
+    }
+
     code {
         background-color: var(--color-light);
         font-size: 0.875em;

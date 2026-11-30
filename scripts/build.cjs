@@ -59,6 +59,7 @@ async function step(label, fn) {
       "404",
       "home_critical",
       "services_critical",
+      "post_critical",
       "header",
     ];
     for (const name of entries) {
