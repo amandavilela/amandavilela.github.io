@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-page_css: blog
+critical_css: blog
 pagination:
   data: collections
   size: 1
@@ -12,6 +12,7 @@ pagination:
 permalink: "/tags/{{ tag | slugify }}/"
 eleventyComputed:
   title: "Posts tagged “{{ tag }}”"
+  description: "Articles about {{ tag }} by Amanda Vilela."
 ---
 
 <script type="application/ld+json">
@@ -21,7 +22,8 @@ eleventyComputed:
     {
       "@type": "CollectionPage",
       "@id": "https://amandavilela.me{{ page.url }}",
-      "name": "Posts tagged \"{{ tag }}\"",
+      "name": {{ title | dump | safe }},
+      "description": {{ description | dump | safe }},
       "url": "https://amandavilela.me{{ page.url }}",
       "isPartOf": {
         "@id": "https://amandavilela.me/blog/"
@@ -29,7 +31,7 @@ eleventyComputed:
     },
     {
       "@type": "ItemList",
-      "name": "Posts tagged \"{{ tag }}\"",
+      "name": {{ title | dump | safe }},
       "itemListElement": [
         {% for post in collections[tag] | reverse %}
         {
