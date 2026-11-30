@@ -30,8 +30,7 @@ module.exports = {
         "categories:performance": score(0.9),
         "categories:accessibility": score(1),
         "categories:best-practices": score(0.9),
-        // 0.9 because tag pages have no meta description yet; raise to 1 once fixed.
-        "categories:seo": score(0.9),
+        "categories:seo": score(1),
 
         "largest-contentful-paint": max(2500),
         "first-contentful-paint": max(1800),

@@ -31,8 +31,7 @@ module.exports = {
         "categories:performance": score(0.95),
         "categories:accessibility": score(1),
         "categories:best-practices": score(0.95),
-        // 0.9 because tag pages have no meta description yet; raise to 1 once fixed.
-        "categories:seo": score(0.9),
+        "categories:seo": score(1),
 
         // Core Web Vitals and lab metrics (INP needs real users; TBT is its lab proxy)
         "largest-contentful-paint": max(1500),
