@@ -24,6 +24,7 @@ bun run dev
 - Watches `src/css/` and re-bundles the CSS entry points into `dist/` with Lightning CSS on every change
 - Eleventy processes templates from `src/` → `dist/` and serves `dist/` with live reload
 - Blog images are resized on startup and re-processed when they change in `src/blog/`
+- OG images are generated on startup and re-generated when a post or its illustration changes (see [Open Graph images](#open-graph-images))
 - `Ctrl+C` shuts everything down
 - Dev server runs at **http://localhost:8080** (Eleventy's default port)
 
@@ -45,6 +46,7 @@ The build writes:
 - `dist/blog/index.html` — blog listing at `/blog/`
 - `dist/blog/<slug>/index.html` — one directory per post, e.g. `/blog/my-post/`
 - `dist/blog/<slug>/*` — resized post images (see [Adding images to a post](#adding-images-to-a-post))
+- `dist/blog/<slug>/og-image.webp` — generated social sharing image, for posts without a hand-made one (see [Open Graph images](#open-graph-images))
 - `dist/tags/<tag>/index.html` — one listing page per tag
 - `dist/sitemap.xml` and `dist/404.html`
 
@@ -66,6 +68,7 @@ src/
   robots.txt, CNAME     Copied as-is to dist/
   blog/
     index.njk           Blog listing
+    blog.11tydata.js    Points posts without open_graph.image at their generated OG image
     <slug>/             One folder per post
       index.md          Post content in Markdown
       *.{png,mp4,…}     Images and videos co-located with the post
@@ -86,6 +89,8 @@ scripts/
   dev.cjs               CSS bundling + image processing + eleventy --serve for local development
   build.cjs             Bundles CSS, minifies JS, builds with Eleventy (NODE_ENV=production), resizes images
   images.cjs            Resizes blog images with Sharp
+  og-images.cjs         Generates OG images for blog posts (Puppeteer + Sharp)
+  og/template.html      HTML/CSS template the OG images are rendered from
   deploy.cjs            Runs the build then publishes dist/ to the gh-pages branch
   build-branch.cjs      Builds and pushes dist/ to a build/<name> branch + opens a PR against gh-pages
 
@@ -116,7 +121,7 @@ featured: true
 tags:
   - core web vitals
 open_graph:
-  image: "blog/my-post-title/og-image-my-post-title.webp"
+  illustration: "my-illustration.png"
 ---
 
 Post content in Markdown.
@@ -134,7 +139,8 @@ Optional:
 - **`keywords`** — `<meta name="keywords">`
 - **`featured`** — the newest featured post is highlighted on the homepage (falls back to the latest post)
 - **`tags`** — creates `/tags/<tag>/` pages and is used for structured data
-- **`open_graph.image`** — path (relative to the site root) to the social sharing image
+- **`open_graph.illustration`** — image file in the post folder to show on the generated OG image (see [Open Graph images](#open-graph-images))
+- **`open_graph.image`** — path (relative to the site root) to a hand-made social sharing image. When set, no OG image is generated for the post.
 
 The `post.njk` layout automatically sets `page_css: post` to load the appropriate styles.
 
@@ -153,7 +159,7 @@ Images in `jpg`, `jpeg`, `png`, `webp` and `avif` are processed by `scripts/imag
 - the original file, unchanged
 - `<name>-320w`, `<name>-640w` and `<name>-960w` in the original format and as WebP
 
-Files whose name starts with `og-image` are not resized; they are only converted to `<name>.webp` (use this for `open_graph.image`).
+Files whose name starts with `og-image` are not resized; they are only converted to `<name>.webp` (use this for a hand-made `open_graph.image`).
 
 `gif`, `svg`, `mp4`, `webm` and `html` files are copied as-is.
 
@@ -172,6 +178,32 @@ Image processing runs automatically as part of `bun run build` and `bun run dev`
 ```bash
 bun scripts/images.cjs
 ```
+
+## Open Graph images
+
+Every post without `open_graph.image` gets a generated 1200×630 OG image at `/blog/<slug>/og-image.webp`. `og:image` and the JSON-LD `image` point to it automatically.
+
+It shows the post title (Merriweather, like the site's headings), the profile photo, "Amanda Vilela" and "amandavilela.me". There are two templates:
+
+- **illustration** — set `open_graph.illustration` to an image in the post folder. The title sits on the left and the image in a card on the right.
+- **centered** — no illustration. The title, photo and name are centered.
+
+```yaml
+open_graph:
+  illustration: "my-illustration.png"   # omit for the centered template
+```
+
+The title shrinks to fit. If it still doesn't fit at the template's minimum size, the build fails and asks you to shorten it. Titles with characters outside the site's font subset render in a fallback font, and the build prints a warning.
+
+Images are rendered with Puppeteer (headless Chrome) from `scripts/og/template.html`, which uses the site's fonts and the tokens in `src/css/config/_variables.css`. Renders are cached in `.cache/og/`, so Chrome only starts when a title, illustration or the template changes.
+
+To work on the template, render both variants for any title into `.cache/og/preview/`:
+
+```bash
+bun run og:preview "Post title" path/to/illustration.png
+```
+
+To use a hand-made image instead, set `open_graph.image` (see [Adding images to a post](#adding-images-to-a-post)).
 
 ## Adding a new page
 

@@ -4,6 +4,7 @@ const { spawn, execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { processAll } = require("./images.cjs");
+const { generateAll: generateOgImages } = require("./og-images.cjs");
 
 const root = path.resolve(__dirname, "..");
 const isWin = process.platform === "win32";
@@ -73,11 +74,41 @@ const blogSrcDir = path.join(root, "src", "blog");
 
 processAll().catch((err) => console.error("[images]", err.message));
 
+// ─── OG images ────────────────────────────────────────────────────────────────
+// Cached by title + illustration, so post body edits don't re-render anything.
+// One run at a time; a change during a run queues one more.
+let ogRun = null;
+let ogQueued = false;
+function buildOgImages() {
+  if (ogRun) {
+    ogQueued = true;
+    return;
+  }
+  ogRun = generateOgImages()
+    .catch((err) => console.error("[og]", err.message))
+    .finally(() => {
+      ogRun = null;
+      if (ogQueued) {
+        ogQueued = false;
+        buildOgImages();
+      }
+    });
+}
+buildOgImages();
+
 let imageDebounce;
+let ogDebounce;
 if (fs.existsSync(blogSrcDir)) {
   fs.watch(blogSrcDir, { recursive: true }, (_, filename) => {
     if (!filename) return;
-    if (!PROCESSABLE_EXTS.has(path.extname(filename).toLowerCase())) return;
+    const ext = path.extname(filename).toLowerCase();
+
+    if (ext === ".md" || PROCESSABLE_EXTS.has(ext)) {
+      clearTimeout(ogDebounce);
+      ogDebounce = setTimeout(buildOgImages, 300);
+    }
+
+    if (!PROCESSABLE_EXTS.has(ext)) return;
     clearTimeout(imageDebounce);
     imageDebounce = setTimeout(() => {
       console.log(`[images] Processing ${filename}…`);

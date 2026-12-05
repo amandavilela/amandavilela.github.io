@@ -4,6 +4,7 @@ const { execSync } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 const { processAll } = require("./images.cjs");
+const { generateAll: generateOgImages } = require("./og-images.cjs");
 
 const root = path.resolve(__dirname, "..");
 const isWin = process.platform === "win32";
@@ -98,6 +99,8 @@ async function step(label, fn) {
   });
 
   await step("Resize images", () => processAll());
+
+  await step("Generate OG images", () => generateOgImages());
 
   console.log(`\n${dim(`  Done in ${Date.now() - total}ms`)}\n`);
 })();

@@ -30,10 +30,13 @@
 
         <meta property="og:type" content="{% if '/blog/' in page.url and page.url != '/blog/' %}article{% else %}website{% endif %}" />
         <meta property="og:title" content="{{ title }}" />
+        <meta property="og:description" content="{{ description }}" />
         <meta property="og:url" content="https://amandavilela.me{{ page.url }}" />
         {% if open_graph %}
             <meta property="og:image" content="https://amandavilela.me/{{ open_graph.image }}" />
         {% endif %}
+        {# X falls back to the og:* tags for title, description and image; it only needs the card type. #}
+        <meta name="twitter:card" content="{% if open_graph %}summary_large_image{% else %}summary{% endif %}" />
 
         <link rel="canonical" href="https://amandavilela.me{{ page.url }}" />
         <link rel="alternate" type="application/atom+xml" title="Amanda Vilela's Blog" href="/feed.xml" />

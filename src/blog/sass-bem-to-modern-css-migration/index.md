@@ -7,7 +7,7 @@ date: 2026-05-12
 tags:
   - web performance
 open_graph:
-  image: "blog/og-image-sass-bem-to-modern-css-migration/og-image-sass-bem-to-modern-css-migration.webp"
+  image: "blog/sass-bem-to-modern-css-migration/og-image-sass-bem-to-modern-css-migration.webp"
 ---
 
 In March of this year, I started redesigning my website and building this blog.

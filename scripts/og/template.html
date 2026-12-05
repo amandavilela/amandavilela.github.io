@@ -1,0 +1,187 @@
+<!doctype html>
+<!--
+  Open Graph image template, rendered at 1200×630 by scripts/og-images.cjs.
+  The script fills the two CSS placeholders below (design tokens from
+  src/css/config/_variables.css and the site's fonts as data URIs), then sets
+  the template, title and images from JS. Nothing here is served on the site.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <style>
+            /*__TOKENS__*/
+            /*__FONTS__*/
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+            }
+
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+            }
+
+            body {
+                position: relative;
+                background-color: var(--color-bg);
+                color: var(--color-text);
+                font-family: "Inconsolata", monospace;
+                -webkit-font-smoothing: antialiased;
+
+                /* Faint dot grid, fading out towards the edges. */
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background-image: radial-gradient(
+                        circle,
+                        color-mix(in srgb, var(--color-green) 14%, transparent) 1.6px,
+                        transparent 2.2px
+                    );
+                    background-size: 24px 24px;
+                    mask-image: radial-gradient(ellipse 65% 60% at 45% 30%, black, transparent);
+                }
+            }
+
+            .content {
+                position: absolute;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Fixed box the title has to fit in. The script shrinks
+               --title-size until the title no longer overflows it. */
+            .title-box {
+                flex: 1;
+                min-height: 0;
+                display: grid;
+                align-content: center;
+            }
+
+            h1 {
+                color: var(--color-green);
+                font-family: "Merriweather", serif;
+                font-size: var(--title-size);
+                font-style: italic;
+                font-weight: 900;
+                line-height: 1.2;
+                text-wrap: balance;
+            }
+
+            .author {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                color: var(--color-green);
+                font-size: 28px;
+                letter-spacing: 0.02em;
+            }
+
+            .avatar {
+                width: 84px;
+                height: 84px;
+                border-radius: 50%;
+                outline: 7px solid var(--color-peach);
+                object-fit: cover;
+            }
+
+            .site {
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+            }
+
+            .card {
+                display: none;
+            }
+
+            /* ── Illustration: text on the left, image card running off the right and bottom edges ── */
+            [data-template="illustration"] {
+                --title-size: 50px;
+
+                .content {
+                    inset: 0 auto 0 0;
+                    width: 470px;
+                    padding: 56px 0 28px 56px;
+                }
+
+                .author {
+                    margin-block: 24px 30px;
+                }
+
+                .card {
+                    position: absolute;
+                    inset: 170px 0 0 500px;
+                    display: block;
+                    padding: 24px;
+                    background-color: var(--color-white);
+                    border: 2px solid var(--color-green);
+                    border-inline-end: 0;
+                    border-block-end: 0;
+                    border-start-start-radius: 12px;
+                    box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-peach) 35%, transparent);
+                    overflow: hidden;
+                }
+
+                .card img {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    object-position: center;
+                }
+            }
+
+            /* ── Centered: no image, everything stacked in the middle ── */
+            [data-template="centered"] {
+                --title-size: 68px;
+
+                /* Title and author are centered as one group; the bottom
+                   padding keeps them clear of the URL pinned below. */
+                .content {
+                    inset: 0;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 56px 110px 96px;
+                    text-align: center;
+                }
+
+                /* Shrinks (instead of growing) so a long title overflows
+                   it and triggers the script's auto-fit. */
+                .title-box {
+                    flex: 0 1 auto;
+                    width: 100%;
+                }
+
+                .author {
+                    margin-block-start: 40px;
+                }
+
+                .site {
+                    position: absolute;
+                    inset-block-end: 32px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="content">
+            <div class="title-box">
+                <h1></h1>
+            </div>
+            <div class="author">
+                <img class="avatar" alt="" width="84" height="84" />
+                <span>Amanda Vilela</span>
+            </div>
+            <p class="site">amandavilela.me</p>
+        </div>
+        <div class="card">
+            <img alt="" />
+        </div>
+    </body>
+</html>
