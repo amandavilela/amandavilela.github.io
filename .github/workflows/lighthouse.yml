@@ -28,11 +28,18 @@ jobs:
         with:
           bun-version-file: package.json
 
+      # The build renders OG images with Puppeteer. On the runner it uses the
+      # preinstalled Google Chrome (the same one Lighthouse CI uses): Ubuntu
+      # 24.04 blocks the sandbox of Puppeteer's own Chrome ("No usable sandbox!").
       - name: Install dependencies
         run: bun install --frozen-lockfile
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
 
       - name: Build
         run: bun run build
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
 
       - name: Run Lighthouse CI
         run: ./node_modules/.bin/lhci autorun --config=lighthouserc.cjs
