@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Services"
-description: "Frontend consulting services by Amanda Vilela — performance, accessibility, and frontend architecture audits, workshops, retainers and more."
+title: "How I can help"
+description: "How Amanda Vilela can help your team: technical leadership, frontend architecture, performance, accessibility, QA and testing, and backend support, through audits, projects, retainers, workshops and 1:1 sessions."
 page_css: services
 critical_css: services_critical
 ---
@@ -13,7 +13,7 @@ critical_css: services_critical
     {
         "@type": "ProfessionalService",
         "@id": "https://amandavilela.me/services/#business",
-        "name": "Amanda Vilela - Frontend Consulting",
+        "name": "Amanda Vilela - Software Engineering Consulting",
         "description": {{ description | dump | safe }},
         "url": "https://amandavilela.me/services/",
         "image": "https://amandavilela.me/imgs/layout/profile.webp",
@@ -28,8 +28,19 @@ critical_css: services_critical
             "Frontend Architecture",
             "WCAG",
             "LCP, CLS, INP",
-            "AI Adoption"
-        ]
+            "AI Adoption",
+            "Technical Leadership",
+            "Test Automation"        ]
+    },
+    {
+        "@type": "Service",
+        "@id": "https://amandavilela.me/services/#technical-leadership",
+        "name": "Technical Leadership & Team Management",
+        "serviceType": "Technical Consulting",
+        "description": "Leading frontend, full-stack and cross-functional engineering teams through delivery, growth and change, including responsible AI adoption.",
+        "provider": {
+            "@id": "https://amandavilela.me/services/#business"
+        }
     },
     {
         "@type": "Service",
@@ -70,7 +81,7 @@ critical_css: services_critical
         <div class="container">
             <h1 id="services-heading">How I can help</h1>
             <p class="lead">I help companies and teams improve performance, accessibility, and architecture, and lead their engineering through change, including adopting AI responsibly, so their products scale efficiently and deliver better user experiences.</p>
-            <p>This includes optimizing Core Web Vitals, addressing usability and compliance issues, and bringing clarity to technical decisions as complexity grows. I also support teams in improving consistency, speed, and overall code quality.</p>
+            <p>Most of my work is on the frontend, but I go wherever the product needs me, whether that's QA, backend or leading the team itself. I also help teams work more consistently, ship faster, and write quality code.</p>
             <div class="actions">
                 <a href="mailto:hello@amandavilela.me" class="btn btn--primary u-focus-ring">Get in touch →</a>
                 <a href="#engagement-details-heading" class="btn btn--secondary u-focus-ring">See engagement formats ↓</a>
@@ -78,9 +89,43 @@ critical_css: services_critical
         </div>
     </section>
 
+    <section class="how-i-work" id="how-i-work" aria-labelledby="how-heading">
+        <div class="container">
+            <h2 class="section-title" id="how-heading">How I work</h2>
+            <p class="lead">I work closely with product and engineering teams, combining deep technical analysis with practical execution.</p>
+            <ul class="bullet-list" role="list">
+                <li class="item">Diagnose root causes (not just symptoms)</li>
+                <li class="item">Prioritize based on business impact</li>
+                <li class="item">Align teams on sustainable solutions</li>
+            </ul>
+        </div>
+    </section>
+
     <section class="core-areas" aria-labelledby="core-areas-heading">
         <div class="container">
             <h2 class="section-title" id="core-areas-heading">Core areas</h2>
+
+            <article class="core-area">
+                <h3>Technical Leadership &amp; Team Management</h3>
+                <p>Lead engineering teams through delivery, growth, and change, and help them adopt AI in a healthy, sustainable way.</p>
+                <ul class="bullet-list" role="list">
+                    <li class="item">Leading frontend, full-stack, or cross-functional teams</li>
+                    <li class="item">Mentoring, hiring, and growing engineers</li>
+                    <li class="item">Delivery process, rituals, and technical decision-making</li>
+                    <li class="item">AI adoption strategy, with clear guardrails and review practices</li>
+                    <li class="item">Design and implementation of AI-assisted development workflows</li>
+                </ul>
+            </article>
+
+            <article class="core-area">
+                <h3>Frontend Architecture</h3>
+                <p>Improve how your product is structured and make technical decisions that hold up as it grows.</p>
+                <ul class="bullet-list" role="list">
+                    <li class="item">Architecture and codebase review</li>
+                    <li class="item">Definition of standards and best practices</li>
+                    <li class="item">Support for design systems and rendering strategies</li>
+                </ul>
+            </article>
 
             <article class="core-area">
                 <h3>Performance &amp; Core Web Vitals</h3>
@@ -99,19 +144,6 @@ critical_css: services_critical
                     <li class="item">Accessibility audits</li>
                     <li class="item">Identify critical issues and risks</li>
                     <li class="item">Provide clear guidance for improvements</li>
-                </ul>
-            </article>
-
-            <article class="core-area">
-                <h3>Technical Leadership &amp; Frontend Architecture</h3>
-                <p>Improve how your product is structured, how your team makes technical decisions, and how it adopts AI in a healthy, sustainable way.</p>
-                <ul class="bullet-list" role="list">
-                    <li class="item">Architecture and codebase review</li>
-                    <li class="item">Definition of standards and best practices</li>
-                    <li class="item">Support for design systems and rendering strategies</li>
-                    <li class="item">Guidance for team structure and technical decision-making</li>
-                    <li class="item">AI adoption strategy, with clear guardrails and review practices</li>
-                    <li class="item">Design and implementation of AI-assisted development workflows</li>
                 </ul>
             </article>
         </div>
@@ -190,13 +222,14 @@ critical_css: services_critical
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
         <div class="container">
-            <h2 class="section-title" id="contact-heading">Contact</h2>
-            <p>Share your context and goals, and I'll help you choose the best approach.</p>
+            <h2 class="section-title" id="contact-heading">Let's work together</h2>
+            <p>If you're looking to improve your product, your team, or your quality practices, I can help.</p>
             <p>
                 Reach me at
                 <a href="mailto:hello@amandavilela.me" class="email u-slide-hover u-focus-ring"
                     >hello@amandavilela.me</a
-                >.
+                >
+                for a quick chat or a detailed quote.
             </p>
         </div>
     </section>

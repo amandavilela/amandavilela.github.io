@@ -15,9 +15,23 @@
         gap: 1.5rem;
     }
 
-    .link {
+    .email-line {
         color: var(--color-bg);
+        margin-block: 1.5rem 0;
+    }
+
+    .email {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .link {
         text-decoration: none;
+    }
+
+    .link,
+    .email {
+        color: var(--color-bg);
 
         /* Utility customization for footer contrast */
         --m-slide-text: var(--color-green-dark);
