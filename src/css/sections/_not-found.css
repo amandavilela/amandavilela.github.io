@@ -5,34 +5,98 @@
     0%, 100% { transform: translate(0, 0); }
 }
 
+@keyframes bubble-burst {
+    to {
+        opacity: 0;
+        scale: 0.3;
+        translate: var(--dx) var(--dy);
+    }
+}
+
 @scope (.not-found) {
     :scope {
         align-items: center;
         display: flex;
         flex-direction: column;
-        height: calc(100vh - 28px);
         justify-content: center;
+        /* min-height (not height) so the content can grow instead of being clipped */
+        min-height: calc(100svh - var(--header-height-mobile));
+        padding-inline: 5%;
         text-align: center;
+
+        /* The bubbles stay inside this section, behind the content, and never cover the header or footer */
+        isolation: isolate;
+        overflow: clip;
+        position: relative;
+
+        /* Bubbles are smaller on narrow screens, where the text takes most of the width */
+        --bubble-scale: 0.6;
+
+        @media (width >= 768px) {
+            --bubble-scale: 1;
+        }
     }
 
     .title {
         font-size: clamp(56px, 10vw, 96px);
         margin-bottom: 2rem;
-        z-index: 1;
     }
 
     .subtitle {
         margin: 1.5rem 0;
+        max-width: 32rem;
     }
 
     .bubble {
-        animation: float var(--dur) ease-in-out infinite var(--del, 0s);
-        border-radius: 50%;
-        position: fixed;
-        will-change: transform;
-        height: var(--size);
-        width: var(--size);
         background: var(--bg);
+        border-radius: 50%;
+        /* Clickable (they pop), but behind the content, so clicks on the text and button still go there */
+        cursor: pointer;
+        height: calc(var(--size) * var(--bubble-scale));
+        position: absolute;
+        width: calc(var(--size) * var(--bubble-scale));
+        z-index: -1;
+
+        /* Fleeing (set by /js/bubbles.js). The translate property adds to the float
+           animation's transform instead of replacing it. */
+        translate: var(--flee-x, 0) var(--flee-y, 0);
+        transition: opacity 0.5s ease-out;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: float var(--dur) ease-in-out infinite var(--del, 0s);
+            transition:
+                translate 0.4s ease-out,
+                scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.5s ease-out;
+        }
+
+        /* Pop: grow and fade out quickly */
+        &[data-state="popped"] {
+            opacity: 0;
+            pointer-events: none;
+            scale: 1.35;
+            transition-duration: 0.25s;
+        }
+
+        /* Gone until it respawns. When this is removed it grows back from nothing. */
+        &[data-state="gone"] {
+            opacity: 0;
+            pointer-events: none;
+            scale: 0;
+            transition: none;
+        }
+    }
+
+    /* Dots that fly out of a popped bubble (created and removed by /js/bubbles.js) */
+    .bubble-particle {
+        animation: bubble-burst 0.5s ease-out forwards;
+        border-radius: 50%;
+        height: 8px;
+        margin: -4px 0 0 -4px;
+        pointer-events: none;
+        position: absolute;
+        width: 8px;
+        z-index: -1;
     }
 
     /* Bubble configurations - Using standard top/left/right/bottom for smallest size */
@@ -42,8 +106,8 @@
     .b4 { --dur: 8s; --del: -1s; --size: 90px; top: 18%; right: 5%; --x1: -22px; --y1: -16px; --x2: 18px; --y2: 20px; --bg: color-mix(in srgb, var(--color-salmon), black 8%); }
     .b5 { --dur: 7s; --del: -3s; --size: 20px; top: 52%; left: 6%; --x1: 20px; --y1: 18px; --x2: -16px; --y2: -22px; --x3: 12px; --y3: 14px; --bg: color-mix(in srgb, var(--color-salmon), black 15%); }
     .b6 { --dur: 10s; --del: -5s; --size: 75px; bottom: 22%; left: 15%; --x1: 16px; --y1: -20px; --x2: -20px; --y2: 12px; --bg: color-mix(in srgb, var(--color-salmon), black 12%); }
-    .b7 { --dur: 6.5s; --del: -1.5s; --size: 35px; top: 40%; right: 35%; --x1: -14px; --y1: 20px; --x2: 22px; --y2: -14px; --x3: -10px; --y3: -18px; --bg: color-mix(in srgb, var(--color-green), white 45%); }
+    .b7 { --dur: 6.5s; --del: -1.5s; --size: 35px; top: 45%; right: 3%; --x1: -14px; --y1: 20px; --x2: 22px; --y2: -14px; --x3: -10px; --y3: -18px; --bg: color-mix(in srgb, var(--color-green), white 45%); }
     .b8 { --dur: 12s; --del: -6s; --size: 100px; bottom: 8%; right: 8%; --x1: 20px; --y1: -12px; --x2: -18px; --y2: 20px; --x3: 14px; --y3: -16px; --bg: color-mix(in srgb, var(--color-green), white 55%); }
     .b9 { --dur: 8.5s; --del: -2.5s; --size: 40px; bottom: 10%; right: 20%; --x1: -20px; --y1: -20px; --x2: 18px; --y2: 16px; --bg: color-mix(in srgb, var(--color-salmon), black 6%); }
-    .b10 { --dur: 7.5s; --del: -4.5s; --size: 15px; bottom: 20%; right: 40%; --x1: 22px; --y1: 14px; --x2: -16px; --y2: -20px; --bg: color-mix(in srgb, var(--color-salmon), black 18%); }
+    .b10 { --dur: 7.5s; --del: -4.5s; --size: 15px; bottom: 5%; left: 40%; --x1: 22px; --y1: 14px; --x2: -16px; --y2: -20px; --bg: color-mix(in srgb, var(--color-salmon), black 18%); }
 }
