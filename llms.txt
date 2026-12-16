@@ -1,13 +1,13 @@
 # Amanda Vilela
 
-> Frontend consultant with 14+ years of experience specializing in web performance (Core Web Vitals: LCP, INP, CLS), web accessibility (WCAG), frontend architecture, and technical leadership, including responsible AI adoption in engineering teams. Based in Brazil, working with startups and product teams worldwide.
+> Software engineer and tech lead with 14+ years of experience building fast, accessible products and leading the teams behind them. Specializes in web performance (Core Web Vitals: LCP, INP, CLS), web accessibility (WCAG), frontend architecture, and technical leadership, including responsible AI adoption. Based in Brazil.
 
 Contact: hello@amandavilela.me
 
 ## Pages
 
-- [Home](https://amandavilela.me/): Overview of focus areas and how I work
-- [Consulting services](https://amandavilela.me/services/): Performance, accessibility and frontend architecture audits, project-based work, retainers, workshops, and 1:1 or group sessions
+- [Home](https://amandavilela.me/): About me, focus areas, and latest writing
+- [How I can help](https://amandavilela.me/services/): Technical leadership, frontend architecture, performance, accessibility, QA and testing, and backend support; offered as audits, project-based work, retainers, workshops, and 1:1 or group sessions
 - [Blog](https://amandavilela.me/blog/): Technical writing on frontend performance, accessibility, Core Web Vitals, and scalable frontend
 
 ## Blog posts
