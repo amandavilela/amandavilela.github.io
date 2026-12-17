@@ -12,6 +12,7 @@ Contact: hello@amandavilela.me
 
 ## Blog posts
 
+- [Having fun with CSS, Tetris and Piano](https://amandavilela.me/blog/having-fun-with-css-tetris-and-piano/): PianoTetris: the joy of building something for fun in 2026
 - [Building a Healthy AI Ecosystem on an Engineering Team](https://amandavilela.me/blog/ai-adoption-maturity-model/): How to build a healthy AI ecosystem on an engineering team: a four-rung maturity model covering governance, guardrails, code review, and developer growth.
 - [Less JS, more platform: A hands-on test of Declarative Partial Updates](https://amandavilela.me/blog/declarative-partial-updates-hands-on-test/): A hands-on test of Chrome's Declarative Partial Updates: out-of-order HTML streaming, setHTML/streamHTML, and where it breaks.
 - [Chrome DevTools MCP: debugging Core Web Vitals and performance](https://amandavilela.me/blog/chrome-devtools-mcp-core-web-vitals/): A walkthrough of using Chrome DevTools MCP and Modern Web Guidance with Claude to audit and fix Core Web Vitals and performance issues.

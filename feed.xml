@@ -5,11 +5,57 @@
     <link href="https://amandavilela.me/feed.xml" rel="self" type="application/atom+xml" />
     <link href="https://amandavilela.me/blog/" rel="alternate" type="text/html" />
     <id>https://amandavilela.me/blog/</id>
-    <updated>2026-11-24T00:00:00.000Z</updated>
+    <updated>2026-12-17T00:00:00.000Z</updated>
     <author>
         <name>Amanda Vilela</name>
         <uri>https://amandavilela.me/</uri>
     </author>
+    <entry>
+        <title>Having fun with CSS, Tetris and Piano</title>
+        <link href="https://amandavilela.me/blog/having-fun-with-css-tetris-and-piano/" rel="alternate" type="text/html" />
+        <id>https://amandavilela.me/blog/having-fun-with-css-tetris-and-piano/</id>
+        <published>2026-12-17T00:00:00.000Z</published>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary>PianoTetris: the joy of building something for fun in 2026</summary>
+        <content type="html" xml:base="https://amandavilela.me/blog/having-fun-with-css-tetris-and-piano/">&lt;p&gt;It&#39;s December 2026 and I took some time to have fun with CSS and two other things I like: piano and Tetris!&lt;/p&gt;
+&lt;p&gt;The result is PianoTetris (ha): you play Korobeiniki (the Russian folk song everyone knows as &amp;quot;the Tetris music&amp;quot;) on a piano, and every note is a falling piece. When you play the right note, the piece drops into the best spot. If you play the wrong one, it cracks and lands somewhere terrible. Let the stack reach the top and the whole screen explodes.&lt;/p&gt;
+&lt;img src=&quot;piano-tetris.gif&quot; width=&quot;300&quot; height=&quot;209&quot; loading=&quot;lazy&quot; alt=&quot;PianoTetris gameplay: playing the notes on the on-screen piano drops the falling Tetris pieces into place&quot;&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://amandavilela.me/pianotetris/&quot;&gt;Play it here&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/amandavilela/pianotetris&quot;&gt;Source on GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;&lt;a href=&quot;#it-started-as-a-404-page&quot; id=&quot;it-started-as-a-404-page&quot;&gt;It started as a 404 page&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The first version was meant to be a little easter egg on my site&#39;s 404 page. Then it kept growing: a real two-octave piano, a speed setting, a &amp;quot;play the melody&amp;quot; button so you can learn the song first, English and Portuguese, share buttons. At some point it stopped being a 404 page and became its own tiny game.&lt;/p&gt;
+&lt;h2&gt;&lt;a href=&quot;#a-playground-for-css&quot; id=&quot;a-playground-for-css&quot;&gt;A playground for CSS&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Most of what you see is CSS. JS keeps the game state and makes decisions, and the rest is the browser doing its thing:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The well is a CSS grid of 180 cells, and the falling piece is four blocks positioned with custom properties.&lt;/li&gt;
+&lt;li&gt;The falling piece&#39;s color travels: it also paints the note you&#39;re supposed to play and the matching key on the piano, so your eyes connect what falls with what you play.&lt;/li&gt;
+&lt;li&gt;The language picker shows flags using the new customizable &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt;. In browsers that don&#39;t support it yet, it&#39;s just a regular select.&lt;/li&gt;
+&lt;li&gt;Light and dark mode come from &lt;code&gt;light-dark()&lt;/code&gt;, and the game-over explosion is just transitions with random directions set from JavaScript.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;&lt;a href=&quot;#the-piano-part&quot; id=&quot;the-piano-part&quot;&gt;The piano part&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A computer keyboard isn&#39;t a piano, so I spent more time than I&#39;d like to admit deciding which key plays which note. (I went with two octaves because I want to add other songs later. Yes, premature optimization 😅)&lt;/p&gt;
+&lt;p&gt;The whole melody sits on the home row, A to K, so your fingers can just rest there. It reads the physical position of the key (&lt;code&gt;KeyboardEvent.code&lt;/code&gt;) instead of the character it types, so it works the same on US, Brazilian, or French keyboards.&lt;/p&gt;
+&lt;h2&gt;&lt;a href=&quot;#the-tetris-part&quot; id=&quot;the-tetris-part&quot;&gt;The Tetris part&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;You never move or rotate the pieces. The game tries every possible position, scores each one with &lt;a href=&quot;https://codemyroad.wordpress.com/2013/04/14/tetris-ai-the-near-perfect-player/&quot;&gt;a classic Tetris heuristic (height, holes, bumpiness, cleared lines)&lt;/a&gt;, and puts the piece in the best spot if you got the note right. If you got it wrong, it picks one of the worst spots on purpose.&lt;/p&gt;
+&lt;h2&gt;&lt;a href=&quot;#its-imperfect-and-thats-fine&quot; id=&quot;its-imperfect-and-thats-fine&quot;&gt;It&#39;s imperfect, and that&#39;s fine&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The notes have no rhythm: you can take as long as you want, as long as the piece hasn&#39;t landed.&lt;/li&gt;
+&lt;li&gt;The four lowest black keys have no keyboard shortcut (yeah, I need to revisit the keyboard-vs-piano decision).&lt;/li&gt;
+&lt;li&gt;Link previews are always in English (translations are applied with JS based on the browser language, so crawlers only see the English version).&lt;/li&gt;
+&lt;li&gt;I haven&#39;t tested everything on every phone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I could keep polishing forever, but I&#39;m happy with it (for now).&lt;/p&gt;
+&lt;h2&gt;&lt;a href=&quot;#using-ai-on-side-projects&quot; id=&quot;using-ai-on-side-projects&quot;&gt;Using AI on side projects&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;2026 brought so many AI launches that facilitate building software, and at the same time, I heard a lot of developers saying that AI took the fun out of development.&lt;/p&gt;
+&lt;p&gt;My 2 cents: I&#39;ve always been a lazy programmer. Now I get to do just the fun parts and let AI handle the rest. On PianoTetris, I came up with the idea and wrote the first draft, the CSS, and the piano and Tetris logic. AI helped me refine the logic, handle internationalization, set up the build and write some docs.&lt;/p&gt;
+&lt;h2&gt;&lt;a href=&quot;#build-something-useless&quot; id=&quot;build-something-useless&quot;&gt;Build something useless&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Some things are worth making just because they&#39;re fun, and you almost always learn something along the way. So if you have an idea and some free time this holiday, build something useless. Mix things you like and let it grow toward whatever part looks most interesting to you. Share it with the world, just because.&lt;/p&gt;
+&lt;p&gt;And if you play &lt;a href=&quot;https://amandavilela.me/pianotetris/&quot;&gt;PianoTetris&lt;/a&gt;, tell me how far you got before the screen exploded.&lt;/p&gt;
+&lt;p&gt;Thanks for reading, wish you happy holidays and an amazing 2027! ✨&lt;/p&gt;
+</content>
+    </entry>
     <entry>
         <title>Building a Healthy AI Ecosystem on an Engineering Team</title>
         <link href="https://amandavilela.me/blog/ai-adoption-maturity-model/" rel="alternate" type="text/html" />
